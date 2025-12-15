@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boredom Buster</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      padding: 2rem;
+    }
+    h1 { font-size: 3rem; }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #22c55e;
+      color: #000;
+      font-weight: bold;
+    }
+
+    button:hover { background: #16a34a; }
+
+    #joke, #fact, #challenge { font-size: 1.1rem; }
+
+    footer {
+      margin-top: 2rem;
+      padding: 1rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>😴 Boredom Buster 🎉</h1>
+  <p>Click stuff. Feel less bored.</p>
+</header>
+
+<div class="container">
+  <div class="grid">
+
+    <div class="card">
+      <h2>🎮 Click Speed Game</h2>
+      <p>Clicks: <span id="clicks">0</span></p>
+      <p>Time left: <span id="time">5</span>s</p>
+      <button onclick="startGame()">Start Game</button>
+      <button onclick="clickMe()">CLICK ME!</button>
+    </div>
+
+    <div class="card">
+      <h2>🤖 AI Chat (Fun Mode)</h2>
+      <p id="chatBox" style="min-height:80px;">Hi! I am your boredom AI 😄</p>
+      <input id="userInput" placeholder="Say something..." style="width:100%;padding:8px;border-radius:6px;border:none;margin-top:8px;" />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="card">
+      <h2>😂 Random Joke</h2>
+      <p id="joke">Click the button!</p>
+      <button onclick="newJoke()">Make me laugh</button>
+    </div>
+
+    <div class="card">
+      <h2>🤯 Fun Fact</h2>
+      <p id="fact">Feeling curious?</p>
+      <button onclick="newFact()">Tell me a fact</button>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Mini Challenge</h2>
+      <p id="challenge">Ready?</p>
+      <button onclick="newChallenge()">Give me a challenge</button>
+    </div>
+
+    <div class="card">
+      <h2>🎲 Random Number</h2>
+      <p id="number">---</p>
+      <button onclick="roll()">Roll</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>Made to kill boredom • 2025</p>
+</footer>
+
+<script>
+  const jokes = [
+    "Why don’t programmers like nature? Too many bugs.",
+    "Why did the math book look sad? It had too many problems.",
+    "I told my computer I needed a break, and it froze.",
+    "Why was the phone wearing glasses? It lost its contacts."
+  ];
+
+  const facts = [
+    "Octopuses have three hearts.",
+    "Bananas are berries, but strawberries aren't.",
+    "Your brain burns about 20% of your energy.",
+    "Honey never spoils."
+  ];
+
+  const challenges = [
+    "Do 10 jumping jacks 💪",
+    "Drink a glass of water 💧",
+    "Smile for 10 seconds 😄",
+    "Write your name with your non-dominant hand ✍️",
+    "Stand up and stretch 🧍"
+  ];
+
+  function newJoke() {
+    joke.innerText = jokes[Math.floor(Math.random() * jokes.length)];
+  }
+
+  function newFact() {
+    fact.innerText = facts[Math.floor(Math.random() * facts.length)];
+  }
+
+  function newChallenge() {
+    challenge.innerText = challenges[Math.floor(Math.random() * challenges.length)];
+  }
+
+  function roll() {
+    number.innerText = Math.floor(Math.random() * 100) + 1;
+  }
+
+  // Mini Game
+  let clicks = 0;
+  let timeLeft = 5;
+  let timer;
+
+  function startGame() {
+    clicks = 0;
+    timeLeft = 5;
+    clicksEl.innerText = clicks;
+    timeEl.innerText = timeLeft;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      timeLeft--;
+      timeEl.innerText = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        alert('Time up! Your score: ' + clicks);
+      }
+    }, 1000);
+  }
+
+  function clickMe() {
+    if (timeLeft > 0) {
+      clicks++;
+      clicksEl.innerText = clicks;
+    }
+  }
+
+  // Simple AI Chat
+  const aiReplies = [
+    "😂 Nice one!",
+    "Tell me more!",
+    "That sounds interesting 🤔",
+    "I'm just a fun AI, but I like that 😄",
+    "Boredom level reduced by 10%!"
+  ];
+
+  function sendMessage() {
+    const input = userInput.value.trim();
+    if (!input) return;
+    chatBox.innerText = "You: " + input + "
+AI: " + aiReplies[Math.floor(Math.random() * aiReplies.length)];
+    userInput.value = '';
+  }
+</script>
+
+</body>
+</html>
